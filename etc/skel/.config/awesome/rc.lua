@@ -59,6 +59,16 @@ end
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "Nord/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "TokyoNight/theme.lua")
 beautiful.init(gears.filesystem.get_themes_dir() .. "Void/theme.lua")
+
+-- VoidBR Awesome Tweaks: ~/.config/awesome/voidbr-tweaks.lua (gerado pelo app;
+-- sem o arquivo, vale o que está aqui no rc.lua e no tema)
+local voidbr_tweaks = {}
+do
+    local ok, t = pcall(dofile, gears.filesystem.get_configuration_dir() .. "voidbr-tweaks.lua")
+    if ok and type(t) == "table" then voidbr_tweaks = t end
+end
+if voidbr_tweaks.borda then beautiful.border_width = voidbr_tweaks.borda end
+if voidbr_tweaks.destaque then beautiful.border_focus = voidbr_tweaks.destaque end
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "sky/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "xresources/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "zenburn/theme.lua")
@@ -184,6 +194,8 @@ local tasklist_buttons = gears.table.join(
                                           end))
 
 local function set_wallpaper(s)
+    -- papel de parede do VoidBR Awesome Tweaks: quem pinta é o voidbr-x11-apply
+    if voidbr_tweaks.papel_externo then return end
     -- Wallpaper
     if beautiful.wallpaper then
         local wallpaper = beautiful.wallpaper
@@ -203,7 +215,9 @@ awful.screen.connect_for_each_screen(function(s)
     set_wallpaper(s)
 
     -- Each screen has its own tag table.
-    awful.tag({ "1", "2", "3", "4", "5", "6", "7", "8", "9" }, s, awful.layout.layouts[1])
+    local nomes_tags = {}
+    for i = 1, (voidbr_tweaks.areas or 9) do nomes_tags[i] = tostring(i) end
+    awful.tag(nomes_tags, s, awful.layout.layouts[1])
 
     -- Create a promptbox for each screen
     s.mypromptbox = awful.widget.prompt()
@@ -230,7 +244,8 @@ awful.screen.connect_for_each_screen(function(s)
     }
 
     -- Create the wibox
-    s.mywibox = awful.wibar({ position = "top", screen = s })
+    s.mywibox = awful.wibar({ position = voidbr_tweaks.barra_posicao or "top",
+                              height = voidbr_tweaks.barra_altura, screen = s })
 
     -- Add widgets to the wibox
     s.mywibox:setup {
@@ -308,6 +323,8 @@ globalkeys = gears.table.join(
         {description = "go back", group = "client"}),
 
     -- Standard program
+    awful.key({ modkey, "Shift"   }, "t", function () awful.spawn("voidbr-awesome-tweaks") end,
+              {description = "VoidBR Awesome Tweaks", group = "launcher"}),
     awful.key({ modkey,           }, "Return", function () awful.spawn(terminal) end,
               {description = "open a terminal", group = "launcher"}),
     awful.key({ modkey, "Control" }, "r", awesome.restart,
@@ -550,6 +567,7 @@ end)
 
 -- Enable sloppy focus, so that focus follows mouse.
 client.connect_signal("mouse::enter", function(c)
+    if voidbr_tweaks.foco == "clique" then return end
     c:emit_signal("request::activate", "mouse_enter", {raise = false})
 end)
 
@@ -559,10 +577,11 @@ client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_n
 
 
 -- Gaps
-beautiful.useless_gap = 4
+beautiful.useless_gap = voidbr_tweaks.espaco or 4
 
 -- Autostart
-awful.spawn.with_shell('nitrogen --restore')
+-- papel de parede e repetição do teclado do VoidBR Awesome Tweaks (~/.config/voidbr/x11-tweaks.conf)
+awful.spawn.with_shell('voidbr-x11-apply')
 awful.spawn.with_shell('numlockx on')
 awful.spawn.with_shell('xset s off')
 awful.spawn.with_shell('xset -dpms')

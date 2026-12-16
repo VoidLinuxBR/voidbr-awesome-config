@@ -1,0 +1,52 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-awesome-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-awesome-tweaks\n"
+"POT-Creation-Date: 2026-12-15 17:42-0400\n"
+"PO-Revision-Date: 2026-12-15 17:42-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: zh_TW <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/bin/voidbr-awesome-tweaks:96
+msgid "Aparência, janelas, barra, papel de parede, áreas de trabalho, teclado e mouse"
+msgstr "外觀、視窗、列、桌布、工作區、鍵盤和滑鼠"
+
+#: usr/bin/voidbr-awesome-tweaks:104
+msgid "Verde Void (VoidBR Awesome)"
+msgstr "Void 綠（VoidBR Awesome）"
+
+#: usr/bin/voidbr-awesome-tweaks:118
+msgid "📝 Editar o rc.lua (atalhos e o resto)"
+msgstr "📝 編輯 rc.lua（快速鍵及其他）"
+
+#: usr/bin/voidbr-awesome-tweaks:119
+msgid "Volta ao Awesome original: o rc.lua de fábrica do pacote, sem nada do VoidBR."
+msgstr "還原為原版 Awesome：套件的原廠 rc.lua，不含 VoidBR 內容。"
+
+#: usr/bin/voidbr-awesome-tweaks:120
+msgid "Volta ao visual VoidBR completo: tema Void, barra, atalhos e papel de parede."
+msgstr "還原完整的 VoidBR 外觀：Void 主題、列、快速鍵和桌布。"
+
+#: usr/bin/voidbr-awesome-tweaks:121
+msgid "O rc.lua vira o de fábrica do pacote awesome (/etc/xdg/awesome/rc.lua), sem o tema e o papel de parede do VoidBR. Vale na hora (o Awesome reinicia). Para voltar, use o botão Padrão VoidBR ou rode voidbr-awesome-tweaks --padrao-voidbr no terminal. Os arquivos atuais ficam guardados em ~/.voidbr-skel-backup-<data>."
+msgstr "rc.lua 換成 awesome 套件的原廠設定（/etc/xdg/awesome/rc.lua），沒有 VoidBR 的主題和桌布。立即生效（Awesome 重新啟動）。要還原，請使用 VoidBR 預設按鈕，或在終端機執行 voidbr-awesome-tweaks --padrao-voidbr。目前的檔案保存在 ~/.voidbr-skel-backup-<日期>。"
+
+#: usr/bin/voidbr-awesome-tweaks:126
+msgid "Ao aplicar, o Awesome reinicia (as janelas continuam abertas)."
+msgstr "套用時 Awesome 會重新啟動（視窗保持開啟）。"
+
+#: usr/bin/voidbr-awesome-tweaks:135
+msgid "o seu rc.lua não lê o voidbr-tweaks.lua; para ter estas opções, use o botão Padrão VoidBR (o atual fica no backup)."
+msgstr "你的 rc.lua 沒有讀取 voidbr-tweaks.lua；要使用這些選項，請使用 VoidBR 預設按鈕（目前的檔案會放入備份）。"
+
+#: usr/bin/voidbr-awesome-tweaks:192
+#, python-format
+msgid "%s não encontrado (pacote awesome)."
+msgstr "找不到 %s（awesome 套件）。"

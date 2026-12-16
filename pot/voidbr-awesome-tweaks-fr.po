@@ -1,0 +1,52 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-awesome-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-awesome-tweaks\n"
+"POT-Creation-Date: 2026-12-15 17:42-0400\n"
+"PO-Revision-Date: 2026-12-15 17:42-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: fr <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/bin/voidbr-awesome-tweaks:96
+msgid "Aparência, janelas, barra, papel de parede, áreas de trabalho, teclado e mouse"
+msgstr "Apparence, fenêtres, barre, fond d'écran, bureaux virtuels, clavier et souris"
+
+#: usr/bin/voidbr-awesome-tweaks:104
+msgid "Verde Void (VoidBR Awesome)"
+msgstr "Vert Void (VoidBR Awesome)"
+
+#: usr/bin/voidbr-awesome-tweaks:118
+msgid "📝 Editar o rc.lua (atalhos e o resto)"
+msgstr "📝 Modifier rc.lua (raccourcis et le reste)"
+
+#: usr/bin/voidbr-awesome-tweaks:119
+msgid "Volta ao Awesome original: o rc.lua de fábrica do pacote, sem nada do VoidBR."
+msgstr "Retour à Awesome d'origine : le rc.lua du paquet, sans rien de VoidBR."
+
+#: usr/bin/voidbr-awesome-tweaks:120
+msgid "Volta ao visual VoidBR completo: tema Void, barra, atalhos e papel de parede."
+msgstr "Retour à l'apparence complète de VoidBR : thème Void, barre, raccourcis et fond d'écran."
+
+#: usr/bin/voidbr-awesome-tweaks:121
+msgid "O rc.lua vira o de fábrica do pacote awesome (/etc/xdg/awesome/rc.lua), sem o tema e o papel de parede do VoidBR. Vale na hora (o Awesome reinicia). Para voltar, use o botão Padrão VoidBR ou rode voidbr-awesome-tweaks --padrao-voidbr no terminal. Os arquivos atuais ficam guardados em ~/.voidbr-skel-backup-<data>."
+msgstr "rc.lua devient celui d'origine du paquet awesome (/etc/xdg/awesome/rc.lua), sans le thème ni le fond d'écran de VoidBR. Prend effet tout de suite (Awesome redémarre). Pour revenir, utilisez le bouton Par défaut de VoidBR ou lancez voidbr-awesome-tweaks --padrao-voidbr dans le terminal. Les fichiers actuels sont gardés dans ~/.voidbr-skel-backup-<date>."
+
+#: usr/bin/voidbr-awesome-tweaks:126
+msgid "Ao aplicar, o Awesome reinicia (as janelas continuam abertas)."
+msgstr "En appliquant, Awesome redémarre (les fenêtres restent ouvertes)."
+
+#: usr/bin/voidbr-awesome-tweaks:135
+msgid "o seu rc.lua não lê o voidbr-tweaks.lua; para ter estas opções, use o botão Padrão VoidBR (o atual fica no backup)."
+msgstr "votre rc.lua ne lit pas voidbr-tweaks.lua ; pour avoir ces options, utilisez le bouton Par défaut de VoidBR (l'actuel va dans la sauvegarde)."
+
+#: usr/bin/voidbr-awesome-tweaks:192
+#, python-format
+msgid "%s não encontrado (pacote awesome)."
+msgstr "%s introuvable (paquet awesome)."

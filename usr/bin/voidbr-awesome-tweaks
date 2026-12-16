@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+#
+#   voidbr-awesome-tweaks
+#   Created: ter 15 dez 2026 20:43:51 -04
+#   Altered: ter 15 dez 2026 20:43:51 -04
+#
+#   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
+#   Copyright (c) 2026, VoidLinuxBR Team
+#   Assembled By Vilmar Catafesta for the VoidBR project.
+#   All rights reserved.
+#
+#   - v1.0 (2026-12-15): Versão inicial — GTK4 + PyGObject, no padrão dos outros
+#     voidbr-*-tweaks, com a base comum dos sabores X11 (voidbr-utils:
+#     /usr/lib/voidbr/voidbr_x11_tweaks.py). Abas Aparência, Janelas (cor de
+#     destaque, borda, espaço entre janelas, foco), Barra (wibar), Papel de
+#     parede, Áreas de trabalho (tags), Teclado/mouse/touchpad, Idioma e região e
+#     Tela de login; botões 👤 Usuário, 🗂️ Perfis, 🔵 Padrão Awesome, ↩️ Padrão
+#     VoidBR e ✅ Aplicar. Textos traduzidos (gettext, domínio
+#     voidbr-awesome-tweaks).
+#
+#   Redistribution and use in source and binary forms, with or without
+#   modification, are permitted provided that the following conditions
+#   are met:
+#   1. Redistributions of source code must retain the above copyright
+#      notice, this list of conditions and the following disclaimer.
+#   2. Redistributions in binary form must reproduce the above copyright
+#      notice, this list of conditions and the following disclaimer in the
+#      documentation and/or other materials provided with the distribution.
+#
+#   THIS SOFTWARE IS PROVIDED BY Vilmar Catafesta ''AS IS'' AND ANY EXPRESS OR
+#   IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+#   OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+#   IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+#   INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+#   NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+#   DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+#   THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+#   (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+#   THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+##############################################################################
+"""
+VoidBR Awesome Tweaks - ajustes do Awesome do VoidBR sem abrir arquivo de
+configuração.
+
+Requer: PyGObject (GTK4) e o voidbr-utils (base comum dos Tweaks X11).
+
+O que o app altera (sempre no usuário atual):
+    ~/.config/awesome/voidbr-tweaks.lua   borda, espaço, cor, foco, tags e a
+                                          barra (lido pelo rc.lua do VoidBR)
+    aparência, papel de parede, teclado, mouse e touchpad: ver voidbr_x11_tweaks
+O rc.lua precisa ler o voidbr-tweaks.lua (o do VoidBR já lê); um rc.lua
+próprio sem isso só muda pelo botão Padrão VoidBR.
+"""
+
+import os
+import re
+import shutil
+import sys
+
+import gettext
+
+sys.path.insert(0, "/usr/lib/voidbr")
+import voidbr_x11_tweaks as x11  # noqa: E402
+
+gettext.bindtextdomain("voidbr-awesome-tweaks", "/usr/share/locale")
+_ = gettext.translation("voidbr-awesome-tweaks", "/usr/share/locale", fallback=True).gettext
+
+VERSAO = "1.0"
+PASTA = os.path.join(x11.CONFIG, "awesome")
+RCLUA = os.path.join(PASTA, "rc.lua")
+TWEAKS = os.path.join(PASTA, "voidbr-tweaks.lua")
+FABRICA = "/etc/xdg/awesome/rc.lua"
+
+
+def _lua_ler():
+    """Valores do voidbr-tweaks.lua (tabela simples: chave = valor)."""
+    dados = {}
+    for m in re.finditer(r"^[ \t]*(\w+)\s*=\s*(\"[^\"]*\"|\d+|true|false)\s*,?\s*$",
+                         x11.ler(TWEAKS) or "", flags=re.M):
+        chave, val = m.groups()
+        if val.startswith('"'):
+            dados[chave] = val[1:-1]
+        elif val in ("true", "false"):
+            dados[chave] = val == "true"
+        else:
+            dados[chave] = int(val)
+    return dados
+
+
+class Awesome(x11.Sabor):
+    nome = "Awesome"
+    chave = "awesome"
+    versao = VERSAO
+    app_id = "org.voidbr.AwesomeTweaks"
+    subtitulo = _("Aparência, janelas, barra, papel de parede, áreas de trabalho, teclado e mouse")
+    campos = {"gtk_tema", "icones", "cursor", "cursor_tamanho", "fonte",
+              "destaque", "borda", "espaco", "foco",
+              "barra_posicao", "barra_altura",
+              "areas",
+              "papel", "papel_modo", "papel_trocar",
+              "repeticao_atraso", "repeticao_taxa",
+              "toque", "rolagem_natural", "velocidade"}
+    destaques = [("7dc7a3", _("Verde Void (VoidBR Awesome)"))] + x11.DESTAQUES
+    PADRAO = {
+        "gtk_tema": "Tokyonight-Dark-Theme", "icones": "Tokyonight-Dark-Icons",
+        "cursor": "Nordic-cursors", "cursor_tamanho": 24, "fonte": "Sans 10",
+        "destaque": "7dc7a3", "borda": 1, "espaco": 4, "foco": "mouse",
+        "barra_posicao": "top", "barra_altura": 22,
+        "areas": 9,
+        "papel": "/usr/share/backgrounds/voidbr/voidbr-wallpaper.avif",
+        "papel_modo": "fill", "papel_trocar": False,
+        "repeticao_atraso": 500, "repeticao_taxa": 30,
+        "toque": True, "rolagem_natural": False, "velocidade": 0,
+    }
+    arquivos_skel = [".config/awesome",
+                     ".config/voidbr/x11-tweaks.conf"] + x11.ARQ_GTK
+    editar = [(_("📝 Editar o rc.lua (atalhos e o resto)"), RCLUA)]
+    tooltip_sabor = _("Volta ao Awesome original: o rc.lua de fábrica do pacote, sem nada do VoidBR.")
+    tooltip_voidbr = _("Volta ao visual VoidBR completo: tema Void, barra, atalhos e papel de parede.")
+    dica_padrao_sabor = _("O rc.lua vira o de fábrica do pacote awesome (/etc/xdg/awesome/rc.lua), "
+                          "sem o tema e o papel de parede do VoidBR. Vale na hora (o Awesome "
+                          "reinicia). Para voltar, use o botão Padrão VoidBR ou rode "
+                          "voidbr-awesome-tweaks --padrao-voidbr no terminal. Os arquivos atuais "
+                          "ficam guardados em ~/.voidbr-skel-backup-<data>.")
+    nota_barra = _("Ao aplicar, o Awesome reinicia (as janelas continuam abertas).")
+    opcoes_barra_altura = (16, 48, 2)
+
+    def rodando(self):
+        return x11.tem_x() and x11.rodando("awesome")
+
+    def _suporte(self):
+        txt = x11.ler(RCLUA)
+        if txt is None or "voidbr-tweaks.lua" not in txt:
+            raise RuntimeError(_("o seu rc.lua não lê o voidbr-tweaks.lua; para ter estas opções, "
+                                 "use o botão Padrão VoidBR (o atual fica no backup)."))
+
+    def _ler(self, v):
+        d = _lua_ler()
+        for chave in ("borda", "espaco", "areas", "barra_altura"):
+            if isinstance(d.get(chave), int):
+                v[chave] = d[chave]
+        if d.get("destaque", "").startswith("#"):
+            v["destaque"] = d["destaque"][1:].lower()
+        if d.get("foco") in ("clique", "mouse"):
+            v["foco"] = d["foco"]
+        if d.get("barra_posicao") in ("top", "bottom"):
+            v["barra_posicao"] = d["barra_posicao"]
+
+    def ler_janelas(self, v):
+        self._ler(v)
+
+    def ler_barra(self, v):
+        self._ler(v)
+
+    def ler_areas(self, v):
+        self._ler(v)
+
+    def _gravar(self, v):
+        self._suporte()
+        x11.gravar(TWEAKS, (
+            "-- Gerado pelo VoidBR Awesome Tweaks (lido pelo rc.lua)\n"
+            "-- Para voltar ao padrão: VoidBR Awesome Tweaks -> Padrão VoidBR\n"
+            "return {\n"
+            f"    borda = {int(v['borda'])},\n"
+            f"    espaco = {int(v['espaco'])},\n"
+            f"    destaque = \"#{v['destaque']}\",\n"
+            f"    foco = \"{v['foco']}\",\n"
+            f"    areas = {int(v['areas'])},\n"
+            f"    barra_posicao = \"{v['barra_posicao']}\",\n"
+            f"    barra_altura = {int(v['barra_altura'])},\n"
+            "    papel_externo = true,\n"
+            "}\n"))
+
+    def gravar_janelas(self, v):
+        self._gravar(v)
+
+    def gravar_barra(self, v):
+        self._gravar(v)
+
+    def gravar_areas(self, v):
+        self._gravar(v)
+
+    def recarregar(self, grupos):
+        if grupos & {"janelas", "barra", "areas"}:
+            r = x11.rodar(["awesome-client", "awesome.restart()"])
+            if r is None or r.returncode != 0:
+                x11.rodar(["pkill", "-HUP", "-u", str(os.getuid()), "-x", "awesome"])
+
+    def padrao_sabor(self):
+        if not os.path.isfile(FABRICA):
+            raise RuntimeError(_("%s não encontrado (pacote awesome).") % FABRICA)
+        if os.path.isdir(PASTA):
+            shutil.rmtree(PASTA)
+        txt = x11.ler(FABRICA) + ("\n-- Teclado do sistema (/etc/rc.conf)\n"
+                                  "awful.spawn.with_shell(\"voidbr-session-keyboard -q x11\")\n")
+        x11.gravar(RCLUA, txt)
+        if self.rodando():
+            self.recarregar({"janelas"})
+            return True
+        return False
+
+
+if __name__ == "__main__":
+    sys.exit(x11.main(Awesome()))
